@@ -1,0 +1,38 @@
+# Ollama
+alias llm-health='curl --fail --silent --show-error --max-time 5 --noproxy 127.0.0.1 --write-out "\n" http://127.0.0.1:11434/api/version'
+alias llm-status='sudo launchctl print system/me.rwk.ollama'
+alias llm-restart='sudo launchctl kickstart -k system/me.rwk.ollama'
+alias llm-logs='tail -n 100 -F /var/log/local-llm/ollama.log'
+alias llm-models='ollama ls'
+alias llm-running='ollama ps'
+
+# Open WebUI
+alias webui-health='curl --fail --silent --show-error --max-time 5 --noproxy 127.0.0.1 --write-out "\n" http://127.0.0.1:8080/ready'
+alias webui-status='sudo launchctl print system/me.rwk.open-webui'
+alias webui-restart='sudo launchctl kickstart -k system/me.rwk.open-webui'
+alias webui-logs='tail -n 100 -F /var/log/local-llm/open-webui.log'
+
+# Server administration
+alias localip="ifconfig -a | awk '/^[[:space:]]+inet6? / { print \$2 }'"
+alias listening='lsof -nP -iTCP -sTCP:LISTEN'
+alias power-settings='pmset -g custom'
+alias hostfile='sudo nano /etc/hosts'
+alias sshconfig='nano ~/.ssh/config'
+alias flushdns='sudo dscacheutil -flushcache && sudo killall -HUP mDNSResponder'
+
+# Git
+alias gc='git checkout'
+alias gp='git pull'
+alias gpo='git push origin'
+alias gm='git merge'
+alias gsync='git pull --rebase origin main'
+
+# Shell
+alias c='clear'
+alias l='ls -laF'
+alias o='open .'
+alias ..='cd ..'
+alias ...='cd ../..'
+alias ....='cd ../../..'
+alias home='cd ~'
+alias reload-shell='. ~/.dotfiles/shell/.zshrc'

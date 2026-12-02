@@ -1,0 +1,25 @@
+# Create a directory and enter it.
+mkd() {
+  if [ "$#" -ne 1 ]; then
+    printf 'Usage: mkd <directory>\n' >&2
+    return 2
+  fi
+
+  mkdir -p -- "$1" && cd -- "$1"
+}
+
+# Show DNS answers for a name.
+digga() {
+  dig +nocmd "$1" any +multiline +noall +answer
+}
+
+# Generate a hex-encoded secret from 32 random bytes by default.
+generateSecret() {
+  local bytes="${1:-32}"
+  openssl rand -hex "$bytes"
+}
+
+# Remove an old SSH host key from known_hosts.
+removehost() {
+  ssh-keygen -R "$1"
+}

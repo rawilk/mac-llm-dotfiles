@@ -32,7 +32,7 @@ Run `./provision/debloat.sh` to preview the cleanup or `./provision/debloat.sh -
 
 In Nginx Proxy Manager, forward `chat.home.rwk.me` to HTTP port `8080` on the Mac’s reserved LAN IP. Enable WebSockets, use the `*.home.rwk.me` certificate, and restrict access to port `8080` to the proxy. Ollama listens on `127.0.0.1:11434`.
 
-After restarting, send a test message at [chat.home.rwk.me](https://chat.home.rwk.me) from another device. For a MacBook, test with the lid closed and the power adapter connected. The provisioned lid-close sleep override also applies on battery.
+After restarting, send a test message at [chat.home.rwk.me](https://chat.home.rwk.me) from another device. Provisioning disables system sleep on all power sources, and the setting survives restarts. Run `pmset -g` to check for `SleepDisabled 1`. For a MacBook, test with the lid closed and the power adapter connected.
 
 ## Maintenance
 

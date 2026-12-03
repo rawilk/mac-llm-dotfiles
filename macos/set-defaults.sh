@@ -67,15 +67,11 @@ fi
 
 sudo systemsetup -settimezone America/Chicago
 
-# Keep the server awake on AC power while allowing the display to sleep.
+# Disable the AC idle sleep timer without changing the display sleep timer.
 sudo pmset -c sleep 0
 
-# Keep a dedicated MacBook server awake when the lid is closed. This system
-# setting also applies on battery, unlike the AC idle-sleep setting above.
-battery_status=$(LC_ALL=C pmset -g batt)
-if [[ "$battery_status" == *InternalBattery* ]]; then
-    sudo pmset -a disablesleep 1
-fi
+# Disable system sleep on all power sources, including lid-close sleep on MacBooks.
+sudo pmset -a disablesleep 1
 
 # Desktop Macs can typically restart automatically after losing power.
 power_capabilities=$(LC_ALL=C pmset -g cap)

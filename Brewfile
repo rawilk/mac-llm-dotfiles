@@ -16,3 +16,4 @@ cask 'aldente'
 cask 'chatgpt'
 cask 'raycast'
 cask 'warp'
+mas 'Amphetamine', id: 937984704
